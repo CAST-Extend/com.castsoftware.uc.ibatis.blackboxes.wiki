@@ -19,14 +19,15 @@ The extension is published under GNU LGPL v3 open source license
 
 <a name="introduction"></a>
 # Introduction 
-This extension provides a blackbox file defining several methods from iBATIS framework as target for the SQL injection flaw search.     
+This extension provides a blackbox file defining several methods from iBATIS / MyBatis framework as target for the SQL injection flaw search.     
 
 <a name="situation"></a>
 # In what situation should you install this extension?
-When your JEE application uses iBATIS to access the database.    
+When your JEE application uses iBATIS or MyBatis to access the database.    
 
 How can one notice such a configuration is required ?
-When a SQL access through iBATIS Security Analyzer log :    
+When a SQL access through iBATIS is reported as not defined in Security Analyzer log :    
+
 <copy log extract from methods without neither implementation nor definition>
    
 
@@ -34,13 +35,15 @@ List of supported libraries and classes (partial support) for the last release :
 
 | Library name             | namespace or class               | promoted in AIP since V. |
 | -------------------------|:-------------------------------- |:------------------------ |
-| iBATIS                   | org.apache.ibatis.session.SqlSession   | not yet                  |
-| MyBatis                  | org.apache.ibatis.session.SqlSession   | not yet                  |
+| iBATIS                   | org.apache.ibatis.session.SqlSession (partial)  | not yet                  |
+| MyBatis                  | org.apache.ibatis.session.SqlSession (partial)  | not yet                  |
 
 
-Upside (not yet supported) : methods of generated Mapper classes. This needs :    
+Upside (not yet supported) : 
+1) methods of class org.apache.ibatis.jdbc.SqlRunner    
+2) methods of generated Mapper classes. This needs :      
 - either a dynamic definition of blackbox (after a SQL request in cdt_objects). Possible as custome (approx 100 lines of Python).          
-- or a rule for the automatic (on-the-fly) blackboxing : **to be done by R&D**. Watch ticket AIPCORE-xxxx.    
+- or a rule for the automatic (on-the-fly) blackboxing : **to be done by R&D**. Watch ticket AIPCORE-.    
  
 
 
@@ -89,25 +92,23 @@ As for any analysis, the following checks must be performed in order to ensure c
 1) Check that the custom blackbox named **`ibatis_1.0.0`** (version will vary) has been loaded correctly as follow:              
 
 2019-09-02 19:24:30,179 [1] INFO  Adding blackbox C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.ms.enterprise.library.blackboxes.2.4.0\configuration\blackboxes\MS.Enterprise.Library.Data+Logger.blackbox.xml    
-2019-09-02 19:24:30,180 [1] INFO  Validating MS.Enterprise.Library.Data+Logger.2.4.0    
+2019-09-02 19:24:30,180 [1] INFO  Validating ibatis_1.0.0    
 2019-09-02 19:24:30,215 [1] WARN  A method overrides that existing method: [cast#lib]Database.write([cast#lib]!!0)    
 ...
 
 
-2) Check that the search **!!!Process flaw 15 of 22: Log forging** has couple of entrypoints (the number of calls to logging target methods (info, warn, debug, fatal, verbose, ...). This is the number of flaw searches.     
-**`Tested= 0 entrypoints, Found= 0 flaws`**     would be the sign that either the application does not use MS Enterprise Library loging directly, or that the blackbox did not apply correctly.    
-
-Same with **!!!Process flaw 7 of 22: SQL injection & Second order SQL injection**.     
-Note: the number of searches varies depending on your AIP release : "of 22" is for AIP 8.3.15.    
-
+2) Check that the search **!!!Process flaw 7 of 22: SQL injection & Second order SQL injection**.  has couple of entrypoints (the number of calls to sql execute target methods (selectList, SelectOne, insert, delete, ...). This is the number of flaw searches.     
+ 
+**`Tested= 0 entrypoints, Found= 0 flaws`**     would be the sign that either the application does not use iBATIS / MyBatis directly, or that the blackbox did not apply correctly.   
 
 <a name="expect"></a>
 # What results can you expect?
 
-Flaw searches for following QRs will be enabled for JEE applications using iBATIS.     
-"Avoid SQL injection vulnerabilities"        
+Flaw searches for following QRs will be enabled for JEE applications using iBATIS / MyBatis.     
+7742 - "Avoid SQL injection vulnerabilities"        
+8420 - "Avoid second order SQL injection"    
 
-Starting from these newly defined targets, the searches will try to resolve the parameters and eventually find a tainted input.      
+Starting from these newly defined targets, the searches will try to resolve the parameters and eventually find a tainted input, and thus report a flaw found.         
 
 <a name="rules"></a>
 ## List of quality rules
@@ -123,16 +124,16 @@ none
 <a name="Limitations"></a>
 # Limitations and potential enhancements
   
--  define same SQL targets also for [cast#lib]Database.read, to enable correctly the new QR "Avoid second order SQL injection". (QR new in AIP 8.2.15) 
-
+- define more methods as SQL targets for org.apache.ibatis.session.SqlSession
+- define same methods for [cast#lib]Database.read, to enable correctly the new QR "Avoid second order SQL injection". (QR new in AIP 8.2.15) 
 - define SQL targets for iBATIS.Net      
 
 
 ## Release Notes
 
 ## Version 1.0.0 Release Notes
-* Initial publication, after private tests of first target definition
-* Defines 5 target methods for SQL injection
+* Initial publication, after private tests of first target definition    
+* Defines 5 target methods for SQL injection (Interface org.apache.ibatis.session.SqlSession)    
 
 ## Version 2.0.0 Release Notes
 * future release, based on feedback of previous ones
