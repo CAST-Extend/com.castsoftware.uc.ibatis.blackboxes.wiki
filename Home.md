@@ -34,15 +34,13 @@ List of supported libraries and classes (partial support) for the last release :
 
 | Library name             | namespace or class               | promoted in AIP since V. |
 | -------------------------|:-------------------------------- |:------------------------ |
-| iBATIS                   |    | not yet                  |
-| MyBatis                  |    | not yet                  |
+| iBATIS                   | org.apache.ibatis.session.SqlSession   | not yet                  |
+| MyBatis                  | org.apache.ibatis.session.SqlSession   | not yet                  |
 
 
-Upside (not yet supported) :      
-| Library name             | namespace or class               | promoted in AIP since V. |
-| -------------------------|:-------------------------------- |:------------------------ |
-| iBATIS                   |    | not yet                  |
-| MyBatis                  |    | not yet                  |
+Upside (not yet supported) : methods of generated Mapper classes. This needs :    
+- either a dynamic definition of blackbox (after a SQL request in cdt_objects). Possible as custome (approx 100 lines of Python).          
+- or a rule for the automatic (on-the-fly) blackboxing : **to be done by R&D**. Watch ticket AIPCORE-xxxx.    
  
 
 
