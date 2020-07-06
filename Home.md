@@ -106,7 +106,8 @@ As for any analysis, the following checks must be performed in order to ensure c
 
 Flaw searches for following QRs will be enabled for JEE applications using iBATIS / MyBatis.     
 7742 - "Avoid SQL injection vulnerabilities"        
-8420 - "Avoid second order SQL injection"    
+8420 - "Avoid second order SQL injection"    (since 8.3.12)     
+8490 - "Avoid SQL injection vulnerabilities through API requests"   (since 8.3.25)    
 
 Starting from these newly defined targets, the searches will try to resolve the parameters and eventually find a tainted input, and thus report a flaw found.         
 
