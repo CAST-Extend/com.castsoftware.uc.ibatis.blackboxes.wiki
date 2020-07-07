@@ -42,8 +42,8 @@ List of supported libraries and classes (partial support) for the last release :
 Upside (not yet supported) : 
 1) methods of class org.apache.ibatis.jdbc.SqlRunner    
 2) methods of generated Mapper classes. This needs :      
-- either a dynamic definition of blackbox (after a SQL request in cdt_objects). Possible as custome (approx 100 lines of Python).          
-- or a rule for the automatic (on-the-fly) blackboxing : **to be done by R&D**. Watch ticket AIPCORE-.    
+- either a dynamic definition of blackbox (after a SQL request in cdt_objects). Possible as custom (approx 100 lines of Python).          
+- or a rule for the automatic (on-the-fly) blackboxing : **to be done by R&D**. Watch ticket [AIPCORE-2275](https://jira.castsoftware.com/browse/AIPCORE-2275).    
  
 
 
