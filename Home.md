@@ -19,7 +19,15 @@ The extension is published under GNU LGPL v3 open source license
 
 <a name="introduction"></a>
 # Introduction 
-This extension provides a blackbox file defining several methods from iBATIS / MyBatis framework as target for the SQL injection flaw search.     
+This extension provides a blackbox file defining several methods from iBATIS / MyBatis framework as target for the SQL injection flaw search, and also as readDatabase (for secnd order flaws (XSS and SQLi).    
+This is a custom configuration for the Security Analyzer (based on data-flow technology). 
+In will provide better results for the associated quality rules :    
+7742 - Avoid SQL injection vulnerabilities
+8410 - Avoid cross-site scripting (persistent)
+8420 - Avoid second order SQL injection
+
+This comes in addition to the standard/traditional SQL Injection quality rule :  
+1677000 - Avoid string interpolations to prevent SQL injections (MyBatis/iBatis)
 
 <a name="situation"></a>
 # In what situation should you install this extension?
